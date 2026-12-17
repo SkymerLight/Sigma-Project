@@ -1,0 +1,94 @@
+SIGMA DUAL — DUAS CONTAS DO SIGMA PROJECT EM UMA JANELA
+Versão 1.0.0 — Windows 10/11 (64 bits)
+
+Baseado no Leveling Dual (criado por bruno220218, colaboradores SkymerLight e
+joaovili), adaptado para o jogo https://poke.sigmaproject.online/play.
+Aplicativo independente, sem vínculo oficial com o Sigma Project.
+
+COMO ABRIR NO WINDOWS
+1. Dê dois cliques em SigmaDual.exe.
+2. Entre na primeira conta no lado esquerdo e na segunda no lado direito.
+Se o Windows SmartScreen avisar "aplicativo não reconhecido", clique em
+"Mais informações" → "Executar assim mesmo" (o programa não tem assinatura digital).
+Dica: clique com o botão direito em SigmaDual.exe → "Mostrar mais opções" →
+"Enviar para" → "Área de trabalho (criar atalho)".
+
+COMO USAR
+- Lado a lado / Empilhado: mostra as duas contas uma ao lado da outra ou uma
+  em cima da outra.
+- Arraste a faixa entre as contas para dar mais espaço a uma delas.
+  Duplo clique na faixa (ou o botão Centralizar) volta ao meio.
+- Ampliar conta 1 / Ampliar conta 2: dá a janela inteira para a conta, sem
+  fechar a outra sessão. Volte com Esc.
+- A borda colorida mostra qual conta recebe o teclado. Clique na conta para escolher.
+- Botões − e +: zoom de cada conta, entre 50% e 150%.
+- Silenciar / Ativar som: som de cada conta. A segunda começa muda.
+- Recarregar: reabre o jogo apenas naquela conta.
+- Clique no nome Conta 1 ou Conta 2 para renomear.
+- Esconder barra: libera o espaço da barra de cima e do rodapé.
+- Janelinha: leva a conta ativa para uma janela pequena por cima de tudo.
+- Bandeiras: trocam o idioma (português, inglês ou espanhol).
+- Opções: idioma, cor e ícone de cada conta, uso de CPU/memória/FPS, pergunta
+  antes de fechar, recarregar automático, desempenho e login automático.
+- Recarregar automático (Opções): recarrega as duas contas a cada X minutos ou
+  horas. A conta 2 recarrega 20 s depois da conta 1. Vem desligado.
+- Desempenho (Opções): o modo economia vem ligado. A conta em foco roda a 60
+  FPS (ou 30) e a que está em segundo plano ou minimizada cai para 1 FPS (dá
+  para escolher 0, 2, 5 ou 10), sem encerrar a sessão. A conta em que você não
+  está mexendo roda a 30 FPS (dá para mudar).
+- Limpar memória (Opções → Desempenho, vem ligado): a cada 3 minutos libera a
+  memória das contas que estão com FPS menor.
+- Modo memória baixa do Chromium (experimental, vem desligado). Precisa
+  reiniciar o aplicativo.
+- Login automático (Opções): ao entrar manualmente, o app pergunta se quer
+  salvar o login (e-mail e senha) daquela conta. Também dá para preencher nas
+  Opções. Na próxima vez o app preenche o e-mail e a senha e, depois que a
+  verificação do Cloudflare da própria página terminar, clica em
+  "Entrar no mundo". Se a verificação pedir para marcar a caixinha, marque-a
+  você mesmo e o app continua. Dá para apagar quando quiser.
+- O aplicativo lembra tamanho e posição da janela, divisão, nomes, zoom, som,
+  idioma, cores e ícones.
+
+ATALHOS
+Ctrl+1 / Ctrl+2 ........ ativa a conta 1 ou 2
+Ctrl+Tab ............... troca de conta
+Ctrl+Shift+1 / 2 ....... amplia a conta (Esc volta)
+F5 ou Ctrl+R ........... recarrega a conta ativa
+Ctrl+Shift+R ........... recarrega as duas contas
+Ctrl+M ................. som da conta ativa
+Ctrl + / − / 0 ......... zoom da conta ativa (0 = 80%)
+Ctrl+B ................. esconde ou mostra a barra
+Ctrl+P ................. janelinha flutuante (Esc volta)
+F11 .................... tela cheia
+As teclas sem Ctrl continuam indo para o jogo.
+
+REGRAS DO JOGO
+O aplicativo abre só duas contas. Confira as regras do Sigma Project sobre uso
+de mais de uma conta; o uso é por sua conta e risco.
+
+SESSÕES E FUNCIONAMENTO
+O aplicativo abre https://poke.sigmaproject.online/play em dois navegadores
+integrados, com cookies e armazenamento separados. Os dados de sessão ficam em
+%APPDATA%\Sigma Dual (fora da pasta do programa).
+
+O login automático fica no arquivo credentials.bin dessa pasta, criptografado
+pelo Windows (DPAPI), nunca em texto puro. Qualquer programa rodando no seu
+usuário pode pedir ao sistema para descriptografar; se não quiser esse risco,
+não salve o login.
+
+As duas sessões usam a mesma conexão/IP do computador. Não há proxy, macros,
+cliques automáticos (fora preencher e enviar o login que você salvou),
+sincronização de comandos ou alterações no jogo. Links para fora do jogo abrem
+no seu navegador padrão.
+
+PARA QUEM FOR EDITAR O CÓDIGO (pasta codigo)
+Tecnologia: Electron / WebContentsView. Requisitos: Node.js 22.12 ou mais novo.
+INICIAR.bat ......... instala o necessário e abre a versão de desenvolvimento
+npm test ............ testes
+npm start ........... abre a versão de desenvolvimento
+npm run build:win ... gera a pasta dist\SigmaDual-win32-x64 com o .exe
+Endereço do jogo: app/main.cjs (GAME_URL). Domínios aceitos: app/layout.cjs.
+Login automático (seletores do formulário): app/creds.cjs.
+Ícone: build/icon.ico (Windows) e app/icon.png (janela).
+Aviso de versão nova: vem desligado; para ativar, coloque o seu repositório
+do GitHub em UPDATE_REPO no app/main.cjs.

@@ -1,0 +1,20 @@
+{
+  "name": "sigma-dual",
+  "productName": "Sigma Dual",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Duas sessões independentes de Sigma Project em uma janela.",
+  "main": "app/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.cjs",
+    "build:win": "electron-packager . SigmaDual --platform=win32 --arch=x64 --out=dist --overwrite --icon=build/icon.ico --app-copyright=\"Sigma Dual\" --win32metadata.CompanyName=\"Sigma Dual\" --win32metadata.ProductName=\"Sigma Dual\" --win32metadata.FileDescription=\"Sigma Dual\" --ignore=^/test --ignore=^/build --ignore=^/dist --ignore=^/node_modules/.cache --ignore=^/release --ignore=^/.git --ignore=^/docs"
+  },
+  "devDependencies": {
+    "electron": "44.9.0",
+    "@electron/packager": "20.3.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
