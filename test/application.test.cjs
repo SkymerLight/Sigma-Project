@@ -275,14 +275,27 @@ test('"não perguntar de novo" fecha direto nas próximas vezes', async t => {
   assert.equal(second.win.closed, true);
 });
 
-test('sem repositório configurado o app não procura versão nova na internet', async t => {
-  const asked = [];
-  const fetch = async url => { asked.push(url); return { ok: false }; };
-  const { lastState } = await setup(t, { fetch });
+test('aviso de versão nova usa as releases do Sigma-Project e ignora rascunhos', async t => {
+  const releases = [
+    { tag_name: 'v1.3.0', draft: true, html_url: 'https://github.com/SkymerLight/Sigma-Project/releases/tag/v1.3.0' },
+    { tag_name: 'v1.2.0', draft: false, html_url: 'https://github.com/SkymerLight/Sigma-Project/releases/tag/v1.2.0', assets: [{ name: 'Sigma-Dual-Windows-x64.zip' }] },
+    { tag_name: 'v1.0.0', draft: false, html_url: 'https://github.com/SkymerLight/Sigma-Project/releases/tag/v1.0.0' }];
+  const fetch = async url => { assert.match(url, /^https:\/\/api\.github\.com\/repos\/SkymerLight\/Sigma-Project\/releases/); return { ok: true, json: async () => releases }; };
+  const { command, lastState, opened, saved } = await setup(t, { fetch });
   await new Promise(resolve => setTimeout(resolve, 20));
-  assert.deepEqual(asked, []);
-  assert.equal(lastState().update, null);
-  assert.equal(lastState().updatesAvailable, false);
+  assert.deepEqual(lastState().update, { version: '1.2.0', tag: 'v1.2.0', url: releases[1].html_url });
+  await command({ action: 'updateOpen' });
+  assert.deepEqual(opened, [releases[1].html_url]);
+  await command({ action: 'updateSkip' });
+  assert.equal(saved().skipVersion, 'v1.2.0');
+});
+
+test('aviso de versão não abre endereço estranho vindo da resposta', async t => {
+  const fetch = async () => ({ ok: true, json: async () => [{ tag_name: 'v9.0.0', draft: false, html_url: 'https://evil.example/x', assets: [{ name: 'Sigma-Dual-Windows-x64.zip' }] }] });
+  const { command, opened } = await setup(t, { fetch });
+  await new Promise(resolve => setTimeout(resolve, 20));
+  await command({ action: 'updateOpen' });
+  assert.deepEqual(opened, ['https://github.com/SkymerLight/Sigma-Project/releases']);
 });
 
 test('no Linux libera WebGL por software para VMs sem GPU', async t => {

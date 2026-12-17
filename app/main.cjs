@@ -13,7 +13,7 @@ const IS_MAC = process.platform === 'darwin';
 const IS_LINUX = process.platform === 'linux';
 const GAME_URL = 'https://poke.sigmaproject.online/play';
 // Aviso de versão nova: preencha com o seu repositório do GitHub (ex.: 'usuario/sigma-dual') para ativar.
-const UPDATE_REPO = '';
+const UPDATE_REPO = 'SkymerLight/Sigma-Project';
 const RELEASES_API = UPDATE_REPO ? `https://api.github.com/repos/${UPDATE_REPO}/releases?per_page=10` : '';
 const RELEASES_PAGE = UPDATE_REPO ? `https://github.com/${UPDATE_REPO}/releases` : '';
 const UI_FILE = path.join(__dirname, 'index.html');
@@ -437,7 +437,7 @@ function setUsage(value) {
   if (value) { readUsage(); usageTimer = setInterval(readUsage, 2000); }
 }
 const PLATFORM = IS_MAC ? 'macos' : IS_LINUX ? 'linux' : 'windows';
-const PLATFORM_ASSET = { windows: /windows|^sigma-dual\.zip$/i, macos: /mac/i, linux: /linux/i }[PLATFORM];
+const PLATFORM_ASSET = { windows: /windows/i, macos: /mac/i, linux: /linux/i }[PLATFORM];
 const VERSION_RE = /^v?\d+\.\d+\.\d+$/;
 function newer(a, b) {
   const pa = String(a).replace(/^v/i, '').split(/[.-]/).map(Number), pb = String(b).replace(/^v/i, '').split(/[.-]/).map(Number);

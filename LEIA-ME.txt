@@ -5,9 +5,14 @@ Baseado no Leveling Dual (criado por bruno220218, colaboradores SkymerLight e
 joaovili), adaptado para o jogo https://poke.sigmaproject.online/play.
 Aplicativo independente, sem vínculo oficial com o Sigma Project.
 
+BAIXAR
+https://github.com/SkymerLight/Sigma-Project/releases
+- Windows: Sigma-Dual-Windows-x64.zip
+
 COMO ABRIR NO WINDOWS
-1. Dê dois cliques em SigmaDual.exe.
-2. Entre na primeira conta no lado esquerdo e na segunda no lado direito.
+1. Extraia o ZIP inteiro para uma pasta.
+2. Dê dois cliques em SigmaDual.exe.
+3. Entre na primeira conta no lado esquerdo e na segunda no lado direito.
 Se o Windows SmartScreen avisar "aplicativo não reconhecido", clique em
 "Mais informações" → "Executar assim mesmo" (o programa não tem assinatura digital).
 Dica: clique com o botão direito em SigmaDual.exe → "Mostrar mais opções" →
@@ -29,7 +34,7 @@ COMO USAR
 - Janelinha: leva a conta ativa para uma janela pequena por cima de tudo.
 - Bandeiras: trocam o idioma (português, inglês ou espanhol).
 - Opções: idioma, cor e ícone de cada conta, uso de CPU/memória/FPS, pergunta
-  antes de fechar, recarregar automático, desempenho e login automático.
+  antes de fechar, aviso de versão nova, recarregar automático, desempenho e login automático.
 - Recarregar automático (Opções): recarrega as duas contas a cada X minutos ou
   horas. A conta 2 recarrega 20 s depois da conta 1. Vem desligado.
 - Desempenho (Opções): o modo economia vem ligado. A conta em foco roda a 60
@@ -90,5 +95,7 @@ npm run build:win ... gera a pasta dist\SigmaDual-win32-x64 com o .exe
 Endereço do jogo: app/main.cjs (GAME_URL). Domínios aceitos: app/layout.cjs.
 Login automático (seletores do formulário): app/creds.cjs.
 Ícone: build/icon.ico (Windows) e app/icon.png (janela).
-Aviso de versão nova: vem desligado; para ativar, coloque o seu repositório
-do GitHub em UPDATE_REPO no app/main.cjs.
+Aviso de versão nova: o app procura releases em SkymerLight/Sigma-Project
+(UPDATE_REPO no app/main.cjs). Para avisar seus amigos, publique uma release
+nova com tag vX.Y.Z (maior que a atual) e o arquivo Sigma-Dual-Windows-x64.zip,
+depois de subir a versão em package.json.

@@ -4,6 +4,16 @@
 
 Duas contas do [Sigma Project](https://poke.sigmaproject.online/play) em uma janela, no Windows.
 
+## Baixar
+
+**[⬇️ Sigma-Dual-Windows-x64.zip](https://github.com/SkymerLight/Sigma-Project/releases/latest/download/Sigma-Dual-Windows-x64.zip)** (Windows 10/11, 64 bits)
+
+1. Extraia o ZIP inteiro para uma pasta.
+2. Dê dois cliques em `SigmaDual.exe`.
+3. Entre com uma conta de cada lado.
+
+Se o Windows avisar "aplicativo não reconhecido", clique em **Mais informações → Executar assim mesmo** (o programa não tem assinatura digital).
+
 Baseado no [Leveling Dual](https://github.com/bruno220218/leveling-dual) (bruno220218, SkymerLight e joaovili). Aplicativo independente, sem vínculo oficial com o Sigma Project.
 
 ## Funções
@@ -16,6 +26,7 @@ Baseado no [Leveling Dual](https://github.com/bruno220218/leveling-dual) (bruno2
 - Recarregar automático a cada X minutos/horas
 - Modo economia: FPS menor para a conta em segundo plano e limpeza de memória
 - Login automático com e-mail e senha, guardados criptografados pelo Windows (DPAPI)
+- Aviso quando sair versão nova
 - Português, inglês e espanhol
 
 ## Atalhos
@@ -50,6 +61,6 @@ No Windows, `INICIAR.bat` instala o necessário e abre o app.
 - Domínios aceitos: `app/layout.cjs`
 - Login automático: `app/creds.cjs`
 - Ícone: `build/icon.ico` e `app/icon.png`
-- Aviso de versão nova: preencha `UPDATE_REPO` em `app/main.cjs`
+- Aviso de versão nova: o app consulta as releases deste repositório (`UPDATE_REPO` em `app/main.cjs`). Para lançar uma atualização: suba a versão no `package.json`, gere o build e publique uma release `vX.Y.Z` com o arquivo `Sigma-Dual-Windows-x64.zip`.
 
 Mais detalhes em [LEIA-ME.txt](LEIA-ME.txt).
